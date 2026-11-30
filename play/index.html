@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gustaf's Journey – A cozy crossword game with a life story</title>
+  <meta name="description" content="A cozy crossword game for iPhone and iPad. Follow Gustaf from Mora, Sweden to Mora, Minnesota. Big letters, no clock, free to download.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#A9D6E8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gustaf's Journey – A cozy crossword game with a life story">
+  <meta property="og:description" content="From Mora, Sweden to Mora, Minnesota. Every crossword you solve brings back a memory. Free on iPhone and iPad.">
+  <meta property="og:image" content="https://gustafsjourney.com/img/og.jpg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/img/screen-level.webp" as="image">
+  <style>
+    @font-face { font-family: "Fredoka"; font-weight: 600; font-display: swap; src: url("/fonts/fredoka-600.woff") format("woff"); }
+    @font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url("/fonts/nunito-400.woff") format("woff"); }
+    @font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url("/fonts/nunito-700.woff") format("woff"); }
+    :root {
+      --bg: #FFF8EC; --paper: #FFFDF7; --ink: #2B2118; --muted: #5E5247; --outline: #3A2416;
+      --teal: #2A8176; --teal-dark: #1F6A60; --sun: #F5C451;
+      --shadow: 0 10px 0 rgba(58, 36, 22, .12), 0 18px 40px rgba(58, 36, 22, .12);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 19px/1.55 "Nunito", system-ui, -apple-system, sans-serif; overflow-x: hidden; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+    @media (min-width: 900px) { body { padding-bottom: 0; } }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2 { font-family: "Fredoka", system-ui, sans-serif; font-weight: 600; line-height: 1.1; margin: 0; }
+    p { margin: 0; }
+    .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .badge { display: inline-block; line-height: 0; border-radius: 14px; transition: transform .15s; -webkit-tap-highlight-color: transparent; }
+    .badge:active { transform: scale(.97); }
+    .badge:focus-visible { outline: 4px solid #E2574C; outline-offset: 4px; }
+    .badge img { height: 72px; width: auto; }
+
+    /* Top */
+    .top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font: 600 20px/1 "Fredoka", sans-serif; background: #CBE8F3; }
+    .top img { width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--outline); }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; background: linear-gradient(#CBE8F3 0%, #A9D6E8 60%, #9FD3E0 100%); padding: 6px 0 0; }
+    .grid { display: grid; gap: 22px; align-items: center; }
+    .copy { text-align: center; }
+    .friends { --fw: clamp(240px, 70vw, 320px); position: relative; width: var(--fw); margin: 2px auto 14px; padding-bottom: 8px; }
+    .xflags { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .16)); }
+    .route-text { position: absolute; left: 50%; top: calc(var(--fw) * .441 - 16px); transform: translateX(-50%); white-space: nowrap; background: var(--paper); border: 2px solid var(--outline); border-radius: 999px; padding: 5px 13px; font: 600 14.5px/1.2 "Fredoka", sans-serif; box-shadow: 0 4px 0 rgba(58, 36, 22, .12); }
+    .final { position: relative; overflow: hidden; }
+    .final .wrap { position: relative; z-index: 1; }
+    .final .xflags-bg { position: absolute; z-index: 0; left: 50%; top: 18px; transform: translateX(-50%); width: min(720px, 150vw); height: auto; opacity: .2; pointer-events: none; }
+    h1 { font-size: clamp(34px, 9vw, 64px); }
+    h1 em { font-style: normal; color: var(--teal-dark); }
+    .lead { margin: 12px auto 0; max-width: 30em; font-size: clamp(18px, 4.6vw, 21px); color: #33291F; }
+    .cta { margin: 20px 0 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .free { font: 700 17px/1.3 "Nunito", sans-serif; color: #23413D; }
+    .ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; list-style: none; padding: 0; margin: 14px 0 0; font-weight: 700; font-size: 16.5px; color: #2F3B3A; }
+    .ticks li { display: flex; align-items: center; gap: 6px; }
+    .ticks svg { width: 19px; height: 19px; flex: none; }
+    .stage { --pw: clamp(190px, 50vw, 270px); --gw: clamp(118px, 32vw, 180px); position: relative; height: calc(var(--pw) * 2.173 + 50px); }
+    .phone { position: absolute; left: calc(50% - (var(--gw) + 10px + var(--pw)) / 2 + var(--gw) + 10px); top: 50px; width: var(--pw); aspect-ratio: 640 / 1391; border: clamp(8px, 2.4vw, 11px) solid #1C1C1E; border-radius: clamp(32px, 8.5vw, 46px); overflow: hidden; background: #000; box-shadow: 0 24px 50px rgba(20, 40, 60, .32); }
+    .phone img { width: 100%; height: 100%; object-fit: cover; }
+    .gustaf { position: absolute; left: calc(50% - (var(--gw) + 10px + var(--pw)) / 2); bottom: -26px; width: var(--gw); filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); }
+    .kantis { position: absolute; left: calc(50% - (var(--gw) + 10px + var(--pw)) / 2 + var(--gw) + 10px + var(--pw) * .6); top: 0; width: calc(var(--pw) * .46); filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); animation: bob 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+    @media (prefers-reduced-motion: reduce) { .kantis { animation: none; } }
+    .shore { position: relative; height: 0; }
+    .shore svg { position: absolute; left: 0; right: 0; top: -30px; width: 100%; height: 32px; }
+    @media (min-width: 900px) {
+      .top { padding: 16px max(24px, calc(50% - 560px)); }
+      .grid { grid-template-columns: 1.05fr .95fr; gap: 24px; }
+      .copy { text-align: left; padding: 30px 0 80px; }
+      .friends { --fw: 320px; margin: 0 0 16px; }
+      .lead { margin-left: 0; }
+      .cta { align-items: flex-start; }
+      .ticks { justify-content: flex-start; }
+      .stage { --pw: 270px; --gw: 180px; }
+      .badge img { height: 78px; }
+    }
+
+    /* Why */
+    .why { padding: 56px 0 18px; text-align: center; }
+    .why h2 { font-size: clamp(28px, 6.5vw, 42px); }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 3vw, 34px); margin: 26px auto 0; max-width: 860px; }
+    .shot .mini { width: 100%; max-width: 220px; margin: 0 auto; aspect-ratio: 640 / 1391; border: clamp(5px, 1.6vw, 8px) solid #1C1C1E; border-radius: clamp(18px, 5vw, 34px); overflow: hidden; background: #000; box-shadow: 0 12px 26px rgba(20, 40, 60, .2); }
+    .shot .mini img { width: 100%; height: 100%; object-fit: cover; }
+    .shot h3 { margin: 12px 0 0; font: 600 clamp(15px, 4vw, 21px)/1.2 "Fredoka", sans-serif; }
+    .shot p { margin-top: 4px; font-size: clamp(13.5px, 3.4vw, 16.5px); color: var(--muted); line-height: 1.4; }
+
+    /* Final */
+    .final { margin: 40px 0 0; padding: 44px 0 52px; background: linear-gradient(#CBE8F3, #A9D6E8); border-top: 3px solid var(--outline); text-align: center; }
+    .final h2 { font-size: clamp(28px, 6.5vw, 42px); }
+    .final p { margin: 10px auto 22px; max-width: 28em; font-size: clamp(17px, 4.4vw, 20px); }
+    .final .cast { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin: 28px 0 -52px; }
+    .final .cast img { height: clamp(96px, 26vw, 150px); width: auto; }
+    .qr { display: none; margin: 26px auto 0; align-items: center; gap: 16px; background: #fff; border: 3px solid var(--outline); border-radius: 20px; padding: 12px 18px 12px 12px; text-align: left; max-width: 360px; }
+    .qr img { width: 108px; height: 108px; }
+    .qr span { font-size: 16px; line-height: 1.35; }
+    @media (min-width: 900px) { .qr { display: inline-flex; } }
+    footer { padding: 64px 16px 28px; text-align: center; font-size: 14.5px; color: var(--muted); }
+    footer a { color: inherit; }
+
+    /* Sticky bar on phones */
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 253, 247, .97); border-top: 3px solid var(--outline); box-shadow: 0 -8px 24px rgba(58, 36, 22, .12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .bar > img { width: 44px; height: 44px; border-radius: 11px; border: 2px solid var(--outline); flex: none; }
+    .bar div { flex: 1; min-width: 0; line-height: 1.2; }
+    .bar b { display: block; font: 600 17px/1.15 "Fredoka", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar small { font-size: 13.5px; color: var(--muted); }
+    .bar .badge img { height: 48px; }
+    @media (min-width: 900px) { .bar { display: none; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="xflags" viewBox="-45 -22 390 192">
+      <g transform="translate(150 150) rotate(-28)">
+        <rect x="-3.5" y="-170" width="7" height="182" rx="3.5" fill="#B9773F" stroke="#3A2416" stroke-width="2.5"/>
+        <circle cx="0" cy="-174" r="8" fill="#F5C451" stroke="#3A2416" stroke-width="2.5"/>
+        <g transform="translate(-3.5 -160) scale(-1 1)"><g><animateTransform attributeName="transform" type="skewY" values="0;-4;0;3;0" dur="5s" repeatCount="indefinite"/><image href="/img/flag-se.svg" width="96" height="60"/></g></g>
+      </g>
+      <g transform="translate(150 150) rotate(28)">
+        <rect x="-3.5" y="-170" width="7" height="182" rx="3.5" fill="#B9773F" stroke="#3A2416" stroke-width="2.5"/>
+        <circle cx="0" cy="-174" r="8" fill="#F5C451" stroke="#3A2416" stroke-width="2.5"/>
+        <g transform="translate(3.5 -160)"><g><animateTransform attributeName="transform" type="skewY" values="0;4;0;-3;0" dur="5s" begin="-1.3s" repeatCount="indefinite"/><image href="/img/flag-us.svg" width="114" height="60"/></g></g>
+      </g>
+    </symbol>
+  </svg>
+  <header class="top"><img src="/apple-touch-icon.png" alt="" width="36" height="36">Gustaf's Journey</header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap grid">
+        <div class="copy">
+          <div class="friends">
+            <svg class="xflags" viewBox="0 0 390 192" role="img" aria-label="The Swedish and American flags crossed in friendship"><use href="#xflags" width="390" height="192"/></svg>
+            <p class="route-text">Mora, Sweden · 1891 · Mora, Minnesota</p>
+          </div>
+          <h1>A cozy crossword game with a <em>life story</em></h1>
+          <p class="lead">Follow Gustaf from Mora in Sweden to a new life in Mora, Minnesota. Every crossword you solve brings back a memory.</p>
+          <div class="cta">
+            <a class="badge" data-store href="https://apps.apple.com/app/apple-store/id6825813658?pt=121666913&amp;ct=fb-ads-landing&amp;mt=8"><img src="/app-store-badge.svg" alt="Download Gustaf's Journey on the App Store" width="216" height="72"></a>
+            <span class="free">Free to download · iPhone &amp; iPad</span>
+          </div>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2A8176"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Big, clear letters</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2A8176"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No clock, no rush</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2A8176"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No account needed</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <div class="phone"><img src="/img/screen-level.webp" alt="A level: a crossword grid and a wheel of letters to swipe" width="640" height="1391"></div>
+          <img class="gustaf" src="/img/gustaf-1952.webp" alt="Gustaf, aged 80, waving" width="468" height="560">
+          <img class="kantis" src="/img/kantis-wave.webp" alt="Kantis the chanterelle, waving" width="461" height="520">
+        </div>
+      </div>
+    </section>
+    <div class="shore" aria-hidden="true"><svg viewBox="0 0 1440 32" preserveAspectRatio="none"><path d="M0 16 C 120 4, 240 28, 360 16 S 600 4, 720 16 S 960 28, 1080 16 S 1320 4, 1440 16 V32 H0z" fill="#FFF8EC"/><path d="M0 16 C 120 4, 240 28, 360 16 S 600 4, 720 16 S 960 28, 1080 16 S 1320 4, 1440 16" fill="none" stroke="#3A2416" stroke-width="3"/></svg></div>
+
+    <section class="why wrap" aria-labelledby="why-title">
+      <h2 id="why-title">Easy to play, lovely to come back to</h2>
+      <div class="shots">
+        <div class="shot"><div class="mini"><img src="/img/screen-level.webp" alt="The crossword and letter wheel" width="640" height="1391" loading="lazy"></div><h3>Swipe to spell</h3><p>Fill the crossword at your own pace.</p></div>
+        <div class="shot"><div class="mini"><img src="/img/screen-story.webp" alt="A story scene in New York, 1891" width="640" height="1391" loading="lazy"></div><h3>Live his story</h3><p>380 levels, from Sweden to Minnesota.</p></div>
+        <div class="shot"><div class="mini"><img src="/img/screen-card.webp" alt="A memory card with a Swedish word" width="640" height="1391" loading="lazy"></div><h3>Learn Swedish</h3><p>A new word with every level.</p></div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <svg class="xflags-bg" viewBox="0 0 390 192" aria-hidden="true" focusable="false"><use href="#xflags" width="390" height="192"/></svg>
+      <div class="wrap">
+        <h2 id="final-title">Gustaf has a story to tell you</h2>
+        <p>Pour a cup of coffee and solve your first crossword. It's free.</p>
+        <a class="badge" data-store href="https://apps.apple.com/app/apple-store/id6825813658?pt=121666913&amp;ct=fb-ads-landing&amp;mt=8"><img src="/app-store-badge.svg" alt="Download Gustaf's Journey on the App Store" width="216" height="72"></a>
+        <div><div class="qr"><img src="/img/qr-app-store.svg" alt="QR code to Gustaf's Journey on the App Store" width="108" height="108"><span><b>On a computer?</b><br>Scan this with your iPhone or iPad camera to get the game.</span></div></div>
+        <div class="cast" aria-hidden="true">
+          <img src="/img/gustaf-1891.webp" alt="" width="432" height="560" loading="lazy">
+          <img src="/img/kantis-cheer.webp" alt="" width="489" height="520" loading="lazy">
+          <img src="/img/gustaf-1952.webp" alt="" width="468" height="560" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Gustaf's Journey · <a href="/">gustafsjourney.com</a> · <a href="/privacy/">Privacy</a></footer>
+
+  <div class="bar">
+    <img src="/apple-touch-icon.png" alt="" width="44" height="44">
+    <div><b>Gustaf's Journey</b><small>Free · iPhone &amp; iPad</small></div>
+    <a class="badge" data-store href="https://apps.apple.com/app/apple-store/id6825813658?pt=121666913&amp;ct=fb-ads-landing&amp;mt=8"><img src="/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
+  </div>
+
+  <script>
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("svg").forEach(function (v) { if (v.pauseAnimations) v.pauseAnimations(); });
+    // Pass the ad's tracking tag (?ct=fb-ads-minnesota) on to every App Store button.
+    (function () {
+      var m = /[?&]ct=([a-z0-9-]{1,40})(?:&|$)/.exec(location.search);
+      if (!m) return;
+      document.querySelectorAll("a[data-store]").forEach(function (a) { a.href = a.href.replace(/([?&])ct=[^&]*/, "$1ct=" + m[1]); });
+    })();
+  </script>
+</body>
+</html>
